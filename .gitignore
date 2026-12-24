@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Editors / OS
+.vscode/settings.json
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Scratch and run output — never committed
+_scratch/
+artifacts/
+*.log
+*.bak
+*.tmp
+
+# Secrets and host-local config
+.env
+*.secret
+*.key
+secrets/

@@ -1,0 +1,58 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Engines: Validate Bash Syntax (if bash exists)",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoLogo",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "if (-not (Get-Command bash -ErrorAction SilentlyContinue)) { Write-Host 'bash not found; skipping syntax check'; exit 0 }; $bad = 0; Get-ChildItem '${workspaceFolder}' -Recurse -Filter *.sh -File | Where-Object { $_.FullName -notmatch '\\.github\\' } | ForEach-Object { $u = '/mnt/' + $_.FullName.Substring(0,1).ToLower() + '/' + $_.FullName.Substring(3).Replace([char]92,'/'); bash -n $u; if ($LASTEXITCODE -ne 0) { $bad = 1 } }; exit $bad"
+      ],
+      "problemMatcher": [],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Engines: Validate PowerShell Syntax",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoLogo",
+        "-Command",
+        "Get-ChildItem '${workspaceFolder}' -Recurse -Filter *.ps1 -File | Where-Object { $_.FullName -notmatch '\\.github\\' } | ForEach-Object { [void][System.Management.Automation.PSParser]::Tokenize((Get-Content -Raw $_.FullName), [ref]$null) }; Write-Host 'PowerShell syntax parse completed'"
+      ],
+      "problemMatcher": [],
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "Engines: Check Linux-bound Files Are LF",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoLogo",
+        "-Command",
+        "$bad = 0; Get-ChildItem '${workspaceFolder}' -Recurse -File -Include *.sh,*.service,*.timer,*.conf,*.yaml,*.yml | Where-Object { $_.FullName -notmatch '\\.git\\\\|\\.github\\\\' } | ForEach-Object { $raw = [System.IO.File]::ReadAllText($_.FullName); if ($raw -match \"`r`n\") { Write-Warning ('CRLF found: ' + $_.FullName); $bad = 1 } }; if ($bad -eq 0) { Write-Host 'All Linux-bound files are LF' }; exit $bad"
+      ],
+      "problemMatcher": [],
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    }
+  ]
+}

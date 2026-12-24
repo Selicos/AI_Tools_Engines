@@ -1,0 +1,23 @@
+{
+  "recommendations": [
+    // AI assistance
+    "GitHub.copilot",
+    "GitHub.copilot-chat",
+    // Source control
+    "eamodio.gitlens",
+    // Markdown
+    "yzhang.markdown-all-in-one",
+    "DavidAnson.vscode-markdownlint",
+    // PowerShell
+    "ms-vscode.PowerShell",
+    // YAML
+    "redhat.vscode-yaml",
+    // EditorConfig
+    "EditorConfig.EditorConfig",
+    // GitHub Actions
+    "GitHub.vscode-github-actions",
+    // General utilities
+    "streetsidesoftware.code-spell-checker",
+    "sst-dev.opencode"
+  ]
+}
