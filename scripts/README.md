@@ -10,7 +10,9 @@ post-change verify. A re-run must be a no-op.
 | --- | --- | --- |
 | *(none yet)* | | |
 
-Note: the engine *setup* scripts (`fetch-halogen-native.sh`,
-`Model_choice/setup_*.sh`) live in AI_Tooling and are being copied to
-AI_Tools_Deployment by the companion chat — they are host-setup scope, not
-engine scope.
+Note: engine *setup* scripts are host-setup scope, not engine scope.
+Settled disposition (2026-12-23): `fetch-halogen-native.sh` was copied to
+AI_Tools_Deployment (`scripts/halogen/`) in the repo split;
+`Model_choice/setup_3060.sh` and `setup_fleet.sh` stay in AI_Tooling by
+design (see AI_Tools_Benchmarking's Halo baseline plan disposition
+"Ignore, documented" and `Model_Setup_Report.md`).
