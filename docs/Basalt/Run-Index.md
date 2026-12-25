@@ -16,6 +16,16 @@ not re-run. Built 2026-12-17 so a fresh session can answer "what did the
 - Closing results and decisions: `Forge-5070ti-Final-Results.md` (2026-12-16,
   "the program's true first baseline"). Do not re-run to chase noise.
 
+## Update 2026-12-25 — Forge engine is now v0.11.0
+
+Forge was upgraded v0.10.0 → **v0.11.0** on 2026-12-25 (sha256-gated
+release-archive swap, owner cutover 13:09 MST; serve config unchanged: 4
+slots / 512k / kv-pool 128k). The 2026-12-25 go-to A/B measured SWE top-10
+wall −13% and 4k/16k ladder cells +1–11% at the same config; absolute
+t/s across the v0.11.0 boundary is not comparable. Record:
+AI_Tools_Deployment `docs/findings/run-2026-12-25-forge-basalt-v0.11.0.md`
+(artifacts on Forge: `~/git/bench/results/newconfig-20261225-v010|v011/`).
+
 ## Update 2026-12-22 — superseded by the slots-matrix round
 
 Basalt on Forge is now **v0.10.0** (measured 2026-12-22; the v0.8.0 runs below

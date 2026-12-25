@@ -23,8 +23,9 @@ Forge setup. Every claim here was checked against the deployed 0.8.0 serve
   (2026-12-18: 512k @ 2 slots, no floor, no cache) — rationale and bench:
   `AI_Tools_Benchmarking/docs/benchmarks/results/Forge-Basalt-NewConfig-
   Bench-2026-12-22.md`.
-- Runtime is **Basalt v0.10.0** (measured 2026-12-22). Its serve banner prints
-  `verify-window=8` where v0.8.0 printed `spec=8` — same auto thinking-block
+- Runtime is **Basalt v0.11.0** on Forge (since 2026-12-25; measured
+  2026-12-22 at v0.10.0). Its serve banner prints
+  `verify-window=8` where v0.8.0 printed `spec=8` (unchanged in v0.11.0) — same auto thinking-block
   cap, renamed field. The think-block overhead makes decode numbers from the
   0.8.0 era non-comparable in absolute terms.
 - `/props` reports the effective defaults; check it before quoting a number.
