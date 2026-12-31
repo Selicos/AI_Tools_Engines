@@ -17,6 +17,8 @@ Format follows Keep a Changelog; versions follow Semantic Versioning.
   AI_Tools_Benchmarking owns the canonical copy.
 - `docs/MANIFEST.md` — copy register with source paths and drift rule.
 - `docs/STATE.md` — live-facts entry point.
+- Updated the Basalt v0.12.0 cutover state across `docs/Basalt/`, `docs/STATE.md`,
+  and `docs/MANIFEST.md`, with matching AI_Tooling twins (2026-12-30).
 
 ### Notes
 

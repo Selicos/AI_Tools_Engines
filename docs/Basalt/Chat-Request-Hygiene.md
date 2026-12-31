@@ -14,8 +14,7 @@ Forge setup. Every claim here was checked against the deployed 0.8.0 serve
 - Current guard flags (config of record 2026-12-22 evening, second change):
   `kv int8`, `max-context 524288`, `max-running 4`, `ple-io ram`,
   `vision dynamic`, `drafter dflash2`, `fit-max-tokens on`, plus
-  `kv-pool 128k` (held floor; the live serve kept its original 256k floor
-  until the next owner restart — check `/props` before quoting) and
+  `kv-pool 128k` (live since 2026-12-23; re-verified 2026-12-30) and
   conversation cache `2048 MiB RAM / 20480 MiB disk`. The
   `basalt.service.d/context.conf` drop-in is the single source of truth;
   values ship from `AI_Tools_Benchmarking/scripts/forge/` via
@@ -23,11 +22,11 @@ Forge setup. Every claim here was checked against the deployed 0.8.0 serve
   (2026-12-18: 512k @ 2 slots, no floor, no cache) — rationale and bench:
   `AI_Tools_Benchmarking/docs/benchmarks/results/Forge-Basalt-NewConfig-
   Bench-2026-12-22.md`.
-- Runtime is **Basalt v0.11.0** on Forge (since 2026-12-25; measured
-  2026-12-22 at v0.10.0). Its serve banner prints
-  `verify-window=8` where v0.8.0 printed `spec=8` (unchanged in v0.11.0) — same auto thinking-block
-  cap, renamed field. The think-block overhead makes decode numbers from the
-  0.8.0 era non-comparable in absolute terms.
+- Runtime is **Basalt v0.12.0** on Forge (since 2026-12-30). Its serve banner
+  prints `verify-window=8`, unchanged from v0.11.0 and renamed from v0.8.0's
+  `spec=8`. The v0.12.0 default `pool_workers=23` differs from v0.11.0's 15;
+  do not use that benchmark pair as a comparable A/B. The think-block overhead
+  makes decode numbers from the 0.8.0 era non-comparable in absolute terms.
 - `/props` reports the effective defaults; check it before quoting a number.
 
 ## Temperature

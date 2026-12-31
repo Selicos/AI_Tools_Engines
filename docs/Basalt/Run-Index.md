@@ -7,8 +7,8 @@ not re-run. Built 2026-12-17 so a fresh session can answer "what did the
 ## Notes and Tips
 
 - Host: Forge (sean@forge), RTX 5070 Ti 16 GB (swapped 2026-12-15).
-- Model pack: `D:\LLM\Models\basalt\Qwen4-35B-A3B-NVFP4.basalt`, kv int8,
-  ple-io direct, port 8000.
+- Model pack: `~/models/basalt/Qwen4-35B-A3B-NVFP4.basalt` on Forge, kv int8,
+  ple-io ram, port 8000.
 - Run dirs are gitignored (`basalt-run-*` in `.gitignore`). They live in the
   repo root, not under `docs/`.
 - Run-to-run noise on this card is ±5-6% (Final-Results doc). Use means,
@@ -16,7 +16,29 @@ not re-run. Built 2026-12-17 so a fresh session can answer "what did the
 - Closing results and decisions: `Forge-5070ti-Final-Results.md` (2026-12-16,
   "the program's true first baseline"). Do not re-run to chase noise.
 
-## Update 2026-12-25 — Forge engine is now v0.11.0
+## Update 2026-12-30 — Forge engine is now v0.12.0
+
+Basalt **v0.12.0** is installed and serving Qwen4-35B-A3B on Forge since the
+2026-12-30 cutover at 01:57 MST. The live tree is `~/basalt`; `basalt.service`
+is active and enabled, user linger is on, and `~/.local/bin/basalt-guard.sh`
+launches `~/basalt/.venv/bin/python -m serve.server` with `~/basalt/bin/basalt`.
+The served model id is `Qwen4-35B-A3B`; context 524288, 4 slots, KV int8, and
+kv-pool 128k. (verified 2026-12-30; Forge `/v1/models`, `/health`, `/metrics`,
+process cmdline, and systemd probe)
+
+Release verified published 2026-12-30: tag `v0.12.0`, commit `09a63c2`.
+Notable upstream deltas:
+
+- LoRA adapters and control vectors beside the base model.
+- Five control-vector flags removed (replaced by `--adapter`).
+- Qwen4 ~7% faster decode (upstream claim; not a Forge A/B).
+- Mistral 5 Nano crash fix.
+- Qwen3.6-35B-A3B dropped from the default build.
+- Config stays version 2.
+- `--kv-disk` takes `--kv fp16`.
+- `--kv-resident host` for Mistral 5 Nano/Glimmer.
+
+## Update 2026-12-25 — v0.11.0 (superseded by v0.12.0)
 
 Forge was upgraded v0.10.0 → **v0.11.0** on 2026-12-25 (sha256-gated
 release-archive swap, owner cutover 13:09 MST; serve config unchanged: 4

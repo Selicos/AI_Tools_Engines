@@ -26,16 +26,23 @@ rule. Until Sean retires the AI_Tooling copies, a fix belongs in both repos.
 
 ## Engines covered
 
-| Folder | Engine |
-| --- | --- |
-| `docs/Basalt/` | Basalt (GUFO-family runtime; Forge and Bright targets) |
-| `docs/GUFO/` | GUFO |
-| `docs/Halogen/` | Halogen |
-| `docs/Lemonade/` | Lemonade (lemond) |
-| `docs/llama.cpp/` | llama.cpp direct |
-| `docs/VLLM/` | vLLM |
-| `docs/Model_Choice/` | Model selection reports and plans |
-| `docs/Serving/` | Serving plans (boot automation et al.) |
+Lane status as of 2026-12-30 (sources: Deployment `docs/STATE.md`,
+Benchmarking `docs/benchmarks/QUICK_LAUNCH.md`, the 2026-12-27 probe in
+Deployment `docs/findings/run-2026-12-27-halo-complete-gate.md`). A port-table
+entry is not proof of a live service; re-probe before quoting a live lane.
+
+| Folder | Engine | Lane status |
+| --- | --- | --- |
+| `docs/Crucible/` | Crucible (native nemochonk serving) | **Active** — Halo (owner pivot 2026-12-26: standing Mistral-5-nano lane) |
+| `docs/Basalt/` | Basalt (GUFO-family runtime; Forge and Bright targets) | **Active** — Forge; v0.12.0 is the owner-directed target, pending a separate owner-run upgrade (D8, 2026-12-30) |
+| `docs/Halogen/` | Halogen | **Active** — Halo (Glimmer lane) |
+| `docs/GUFO/` | GUFO | **Parked** — nemochonk stand retained for comparison/rollback |
+| `docs/Strata/` | Strata | **Retired** — historical lane; not running per the 2026-12-27 probe |
+| `docs/Lemonade/` | Lemonade (lemond) | Documented; no current lane claim |
+| `docs/llama.cpp/` | llama.cpp direct | Documented; no current lane claim |
+| `docs/VLLM/` | vLLM | Documented; no current lane claim |
+| `docs/Model_Choice/` | Model selection reports and plans | Reference |
+| `docs/Serving/` | Serving plans (boot automation et al.) | Reference |
 
 Casing note: this repo's own script folders (when they exist) follow the
 `scripts/Model_choice` spelling used in AI_Tooling, while the docs folder
